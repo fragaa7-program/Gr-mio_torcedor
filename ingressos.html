@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Informações e formulário demonstrativo para inscrição e solicitação de ingressos.">
+    <title>Ingressos | Guia Tricolor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="ingressos.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Navegação principal">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">GFBPA</span>
+                <span>Guia Tricolor</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Início</a>
+                <a href="historia.html">História</a>
+                <a href="titulos.html">Títulos</a>
+                <a href="socios.html">Seja sócio</a>
+                <a href="ingressos.html" aria-current="page">Ingressos</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">Dia de jogo</p>
+                <h1>Prepare sua solicitação.</h1>
+                <p>Use o formulário demonstrativo para inscrição em um evento ou pedido de retirada de ingresso.</p>
+            </div>
+        </section>
+
+        <section class="section container ticket-layout">
+            <div>
+                <div class="section-heading">
+                    <p class="eyebrow">Formulário demonstrativo</p>
+                    <h2>Inscrição e retirada</h2>
+                    <p>Preencha os dados e escolha seu perfil. Para sócios, o formulário também solicita o número de matrícula.</p>
+                    <p class="membership-prompt">Ainda não é sócio? <a href="socios.html">Compare os planos e veja como se associar.</a></p>
+                </div>
+
+                <form class="ticket-form" id="ticket-form">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="request-type">O que deseja fazer?</label>
+                            <select id="request-type" name="requestType" required>
+                                <option value="inscricao">Inscrição no evento</option>
+                                <option value="retirada">Solicitar retirada de ingresso</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profile-type">Seu perfil</label>
+                            <select id="profile-type" name="profileType" required>
+                                <option value="torcedor">Torcedor(a)</option>
+                                <option value="socio">Sócio(a) do Grêmio</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field" id="membership-field" hidden>
+                            <label for="membership-number">Número de matrícula de sócio</label>
+                            <input id="membership-number" name="membershipNumber" type="text" autocomplete="off" maxlength="40" disabled>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="full-name">Nome completo</label>
+                            <input id="full-name" name="fullName" type="text" autocomplete="name" minlength="3" maxlength="100" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">E-mail</label>
+                            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="event-name">Evento ou partida</label>
+                            <input id="event-name" name="eventName" type="text" maxlength="120" placeholder="Informe o evento desejado" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="event-date">Data do evento</label>
+                            <input id="event-date" name="eventDate" type="date" required>
+                        </div>
+
+                        <div class="form-field" id="quantity-field" hidden>
+                            <label for="ticket-quantity">Quantidade de ingressos</label>
+                            <select id="ticket-quantity" name="quantity" disabled>
+                                <option value="1">1 ingresso</option>
+                                <option value="2">2 ingressos</option>
+                                <option value="3">3 ingressos</option>
+                                <option value="4">4 ingressos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="form-disclaimer">Importante: esta demonstração não envia nem armazena seus dados, não confirma inscrições, não reserva ou emite ingressos e não verifica matrícula. Para disponibilidade, valores, prioridade de sócio e retirada, use os canais oficiais do Grêmio.</p>
+                    <button class="button button-blue form-submit" type="submit">Preparar solicitação</button>
+                    <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <aside class="ticket-aside">
+                <p class="eyebrow">Antes de ir</p>
+                <h2>Confira pelos canais oficiais</h2>
+                <p>Datas, setores disponíveis, preços, regras para sócios e pontos de retirada podem mudar de uma partida para outra.</p>
+                <ol class="steps-list">
+                    <li><strong>Consulte</strong><span>Confira o calendário e as informações atualizadas da partida.</span></li>
+                    <li><strong>Verifique</strong><span>Leia as regras de compra e acesso, inclusive para sócios.</span></li>
+                    <li><strong>Confirme</strong><span>Use somente os canais oficiais para comprar ou retirar seu ingresso.</span></li>
+                </ol>
+                <p class="small-note">Este site é um projeto informativo independente e não representa o clube.</p>
+            </aside>
+        </section>
+
+        <section class="section section-muted">
+            <div class="container faq-section">
+                <div class="section-heading">
+                    <p class="eyebrow">Dúvidas frequentes</p>
+                    <h2>Sobre este formulário</h2>
+                </div>
+                <details>
+                    <summary>O formulário reserva ou emite um ingresso?</summary>
+                    <p>Não. Ele só demonstra a interação no navegador e não se conecta a um sistema de vendas ou ao clube.</p>
+                </details>
+                <details>
+                    <summary>Posso preencher como sócio?</summary>
+                    <p>Sim. Selecione “Sócio(a) do Grêmio” para exibir o campo de matrícula. O protótipo não valida o número nem concede prioridade.</p>
+                </details>
+                <details>
+                    <summary>Onde vejo preços, datas e retirada?</summary>
+                    <p>Consulte os canais oficiais do Grêmio para obter informações atualizadas sobre cada partida.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>Guia Tricolor</strong>
+                <p>Conteúdo informativo independente. Não é um canal oficial do Grêmio.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Início</a>
+                <a href="historia.html">História</a>
+                <a href="titulos.html">Títulos</a>
+                <a href="socios.html">Seja sócio</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
